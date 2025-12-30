@@ -13,12 +13,11 @@ RUN npm ci --only=production
 # 複製應用程式碼
 COPY . .
 
-# 暴露端口
-EXPOSE 3000
+# 暴露端口（Cloud Run 會自動設置 PORT 環境變數）
+EXPOSE 8080
 
 # 設置環境變數
 ENV NODE_ENV=production
-ENV PORT=3000
 
 # 啟動應用
 CMD ["node", "index.js"]
